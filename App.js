@@ -1,3 +1,4 @@
+// Tema automatico
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
 import {
@@ -6,14 +7,45 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  useColorScheme,
   View,
 } from "react-native";
+
+const lightTheme  = {
+  background: "#f0f0f0",
+  card: "#fff",
+  text: "#212121",
+  label: "#aaaaaa",
+  border: "#444",
+  buttonPrimary: "#007bff",
+  buttonDanger: "#dc3545",
+  result: "#007bff",
+  infoBg: "#ffffff",
+  infoBorder: "#eee",
+};
+
+const darkTheme ={
+  background: "#121212",
+  card: "#1e1e1e",
+  text: "#f5f5f5",
+  label: "#aaaaaa",
+  border: "#444",
+  buttonPrimary: "#3399ff",
+  buttonDanger: "#ff4d4d",
+  result: "#66ccff",
+  infoBg: "#1e1e1e",
+  infoBorder: "#333",
+}
 
 //--- Cotações fixas no código ----
 const COTACAO_DOLAR = 5.42;
 const COTACAO_EURO = 6.37;
 
 export default function App() {
+  const scheme = useColorScheme();
+  const theme = scheme === "dark" ? darkTheme : lightTheme;
+  const styles = createStyles(theme);
+
   const [valorEmReais, setValorEmReais] = useState("");
   const [resultadoDolar, setResultadoDolar] = useState(0);
   const [resultadoEuro, setResultadoEuro] = useState(0);
@@ -58,6 +90,7 @@ export default function App() {
           <TextInput
             style={styles.input}
             placeholder="0.00"
+            placeholderTextColor={scheme === "dark" ? "#aaa" : "#888"}
             keyboardType="numeric"
             value={valorEmReais}
             onChangeText={handleChange}
@@ -112,22 +145,22 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f0f0f0",
+    backgroundColor: theme.background,
     padding: 20,
     justifyContent: "center",
   },
   title: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#333",
+    color: theme.text,
     textAlign: "center",
     marginBottom: 30,
   },
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: theme.card,
     borderRadius: 10,
     padding: 20,
     marginBottom: 20,
@@ -142,16 +175,17 @@ const styles = StyleSheet.create({
   },
   inputLabel: {
     fontSize: 16,
-    color: "#555",
+    color: theme.label,
     marginBottom: 5,
   },
   input: {
     borderWidth: 1,
-    borderColor: "#ccc",
+    borderColor: theme.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 18,
     textAlign: "right",
+    color: theme.text,
   },
   buttonGroup: {
     flexDirection: "row",
@@ -159,7 +193,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   button: {
-    backgroundColor: "#007bff",
+    backgroundColor: theme.buttonPrimary,
     padding: 12,
     borderRadius: 8,
     alignItems: "center",
@@ -167,7 +201,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
   },
   clearButton: {
-    backgroundColor: "#dc3545",
+    backgroundColor: theme.buttonDanger,
   },
   buttonText: {
     color: "#fff",
@@ -179,28 +213,28 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 10,
-    color: "#333",
+    color: theme.text,
   },
   convertedValueText: {
     fontSize: 16,
     textAlign: "center",
     marginBottom: 5,
-    color: "#666",
+    color: theme.label ,
   },
   finalResultText: {
     fontSize: 22,
     fontWeight: "bold",
     textAlign: "center",
     marginTop: 10,
-    color: "#007bff",
+    color: theme.result,
   },
   cotacaoInfoContainer: {
     marginTop: 20,
     padding: 15,
     borderTopWidth: 1,
-    borderTopColor: "#eee",
+    borderTopColor: theme.infoBorder,
     alignItems: "center",
-    backgroundColor: "#fff",
+    backgroundColor: theme.infoBg,
     borderRadius: 10,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
@@ -212,10 +246,10 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "bold",
     marginBottom: 5,
-    color: "#555",
+    color: theme.text,
   },
   containerInfoText: {
     fontSize: 14,
-    color: "#777",
+    color: theme.label,
   },
 });
